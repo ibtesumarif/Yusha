@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yusha, Will You Be My Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #ffe6e6;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #d10000;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .yes { background-color: #ff4d4d; }
+    .no { background-color: #ff1a75; }
+
+    /* Flower burst */
+    .flower {
+      position: absolute;
+      font-size: 20px;
+      pointer-events: none;
+      animation: fly 1s forwards;
+    }
+
+    @keyframes fly {
+      0% {opacity:1; transform: translateY(0) scale(1);}
+      100% {opacity:0; transform: translateY(-200px) translateX(calc(-50px + 100px * var(--rand))) scale(1.5);}
+    }
+  </style>
+</head>
+<body>
+  <h1>Yusha, will you be my Valentine?</h1>
+  <button class="yes" onclick="showFlowers()">Yes</button>
+  <button class="no" onmouseover="moveButton(this)">No</button>
+
+  <script>
+    // Makes the "No" button move when hovered
+    function moveButton(btn){
+      const x = Math.random() * 80; // % from left
+      const y = Math.random() * 50; // % from top
+      btn.style.position = 'absolute';
+      btn.style.left = x + '%';
+      btn.style.top = y + '%';
+    }
+
+    // Flower burst when clicking "Yes"
+    function showFlowers(){
+      for(let i=0;i<20;i++){
+        const flower = document.createElement('div');
+        flower.className = 'flower';
+        flower.style.left = Math.random()*window.innerWidth + 'px';
+        flower.style.top = window.innerHeight - 50 + 'px';
+        flower.style.setProperty('--rand', Math.random());
+        flower.textContent = '🌸';
+        document.body.appendChild(flower);
+        setTimeout(()=> flower.remove(), 1000);
+      }
+      alert('Yay! 💖 You said yes, Yusha!');
+    }
+  </script>
+</body>
+</html>
